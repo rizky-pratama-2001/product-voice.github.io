@@ -1,0 +1,73 @@
+name: Deploy Jekyll and refresh briefing
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 02:17, 08:17, 14:17, and 20:17 in China (UTC+8).
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the triggering commit on main
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Restore last successful briefing
+        id: briefing-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/briefing/sources.json
+          key: briefing-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: briefing-v1-
+
+      - name: Refresh official RSS feeds
+        id: briefing
+        run: |
+          python3 .github/scripts/refresh_briefing.py \
+            --cache "$RUNNER_TEMP/briefing/sources.json" \
+            --output _data/briefing_live.json
+
+      - name: Save briefing snapshot
+        if: steps.briefing.outputs.cache_changed == 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/briefing/sources.json
+          key: ${{ steps.briefing-cache.outputs.cache-primary-key }}
+
+      - name: Build Jekyll with GitHub Pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Upload Pages files
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
