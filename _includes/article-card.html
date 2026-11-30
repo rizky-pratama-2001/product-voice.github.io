@@ -1,0 +1,35 @@
+{%- assign card_post = include.post -%}
+{%- assign card_image = "" -%}
+{%- if card_post.content contains '<img ' -%}
+  {%- assign image_tags = card_post.content | prepend: ' ' | split: '<img ' -%}
+  {%- assign image_tag = image_tags[1] | split: '>' | first | prepend: ' ' -%}
+  {%- if image_tag contains ' src="' -%}
+    {%- assign card_image = image_tag | split: ' src="' | last | split: '"' | first -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign card_summary = card_post.excerpt | strip_html | normalize_whitespace -%}
+{%- if card_summary == '' -%}
+  {%- assign card_summary = card_post.content | strip_html | normalize_whitespace -%}
+{%- endif -%}
+{%- assign image_prefix = card_image | slice: 0, 8 -%}
+{%- assign show_image = false -%}
+{%- if image_prefix == 'https://' -%}
+  {%- assign show_image = true -%}
+  {%- assign local_assets = '/assets/img/' | absolute_url -%}
+  {%- assign local_prefix = card_image | slice: 0, local_assets.size -%}
+  {%- if local_prefix == local_assets -%}
+    {%- assign card_image = card_image | remove_first: local_assets | prepend: '/assets/img/' | relative_url -%}
+  {%- endif -%}
+{%- endif -%}
+<article class="article-card{% if include.variant == 'featured' %} lead-card{% endif %}{% if show_image %} has-cover{% endif %}">
+  {% if show_image %}
+    <div class="article-cover">
+      <img src="{{ card_image | escape_once }}" alt="" {% unless include.variant == 'featured' %}loading="lazy"{% endunless %} decoding="async">
+    </div>
+  {% endif %}
+  <div class="card-text">
+    <time class="meta" datetime="{{ card_post.date | date: '%Y-%m-%d' }}">{{ card_post.date | date: "%b %d, %Y" }}</time>
+    <h3><a href="{{ card_post.url | relative_url }}">{{ card_post.title | escape }}</a></h3>
+    <p>{{ card_summary | truncate: 185 | escape_once }}</p>
+  </div>
+</article>

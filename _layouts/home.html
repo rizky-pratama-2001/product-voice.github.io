@@ -2,36 +2,64 @@
 layout: default
 ---
 
-<section class="hero">
-  <div class="hero-content">
-    <h1>Product Insights & Tech Reviews</h1>
-    <p>Deep analysis, comparisons, and market trends by Rizky Pratama</p>
-  </div>
-</section>
-
-<section class="featured">
-  <h2>Featured Post</h2>
+<div class="shell home-page">
+  <header class="page-intro">
+    <h1>Markets, business <span>&amp; technology</span></h1>
+    <p>Analysis by {{ site.author.name | escape }} and selected updates from official sources.</p>
+  </header>
 
   {% assign featured = site.posts.first %}
   {% if featured %}
-  <div class="featured-card">
-    <h3><a href="{{ featured.url | relative_url }}">{{ featured.title }}</a></h3>
-    <p class="date">{{ featured.date | date: "%B %d, %Y" }}</p>
-    <p>{{ featured.excerpt }}</p>
-  </div>
+    <section class="feature-section" aria-labelledby="featured-heading">
+      <h2 class="section-label" id="featured-heading">Featured analysis</h2>
+      {% include article-card.html post=featured variant="featured" %}
+    </section>
   {% endif %}
-</section>
 
-<section class="posts-grid">
-  <h2>Latest Articles</h2>
+  <div class="briefing-layout" id="briefing">
+    <section class="briefing" aria-labelledby="briefing-heading">
+      <h2 class="section-title" id="briefing-heading">Briefing</h2>
+      {% assign briefing_items = site.data.briefing.items | sort: "date" | reverse %}
+      {% if briefing_items.size > 0 %}
+        <ul class="briefing-list">
+          {% for item in briefing_items limit:6 %}
+            <li>
+              <p class="meta">{{ item.topic | escape }} <span aria-hidden="true">·</span> <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %d, %Y" }}</time></p>
+              <h3><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h3>
+              <p class="briefing-description">{{ item.summary | escape }}</p>
+              <p class="meta">Source: {{ item.source | escape }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>Browse the official sources for their latest updates.</p>
+      {% endif %}
+    </section>
 
-  <div class="grid">
-    {% for post in site.posts offset:1 %}
-    <div class="card">
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <p class="date">{{ post.date | date: "%B %d, %Y" }}</p>
-      <p>{{ post.excerpt }}</p>
-    </div>
-    {% endfor %}
+    <aside class="topics" aria-labelledby="topics-heading">
+      <h2 class="section-title" id="topics-heading">Follow the topics</h2>
+      <ul>
+        {% for topic in site.data.briefing.topics %}
+          <li>
+            <a href="{{ topic.url | escape }}">{{ topic.name | escape }}</a>
+            <span>{{ topic.source | escape }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
   </div>
-</section>
+
+  {% if site.posts.size > 1 %}
+    <section class="latest-section" aria-labelledby="latest-heading">
+      <div class="section-heading">
+        <h2 class="section-title" id="latest-heading">Latest articles</h2>
+        <a class="text-link" href="{{ '/blog/' | relative_url }}">View archive</a>
+      </div>
+      <div class="article-grid">
+        {% for post in site.posts offset:1 limit:6 %}
+          {% include article-card.html post=post %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>

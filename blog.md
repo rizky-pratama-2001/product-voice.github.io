@@ -1,5 +1,5 @@
 ---
-layout: home
-title: Blog
+layout: archive
+title: Articles
 permalink: /blog/
 ---
