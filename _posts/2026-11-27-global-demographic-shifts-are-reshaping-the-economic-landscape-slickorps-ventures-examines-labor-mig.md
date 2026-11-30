@@ -4,7 +4,7 @@ title: "Global Demographic Shifts Are Reshaping the Economic Landscape: Slickorp
 date: 2026-11-27
 ---
 
-![](https://rizky-pratama-2001.github.io/product-voice.github.io/assets/img/2026-11-27-global-demographic-shifts-are-reshaping-the-economic-landscape-slickor-01-d89c536349cf.png)
+![Slickorps](https://rizky-pratama-2001.github.io/product-voice.github.io/assets/img/2026-11-27-global-demographic-shifts-are-reshaping-the-economic-landscape-slickor-01-d89c536349cf.png)
 
 Global demographics are undergoing a profound transformation. According to research from the McKinsey Global Institute, more than half of all countries, accounting for roughly two-thirds of the global population, now have total fertility rates below the replacement level of 2.1 children per woman. By 2050, economies entering the aging phase later are projected to account for more than two-thirds of global hours worked, while people aged 65 and older are expected to account for approximately one-quarter of global consumption. Research by Slickorps Ventures finds that the global economy is shifting from an expansion model driven by population growth toward a competitive model shaped jointly by demographic structure and productivity. The geographic distribution of labor supply, consumer demand, and capital returns could consequently undergo lasting changes.
 
