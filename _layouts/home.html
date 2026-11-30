@@ -18,16 +18,24 @@ layout: default
 
   <div class="briefing-layout" id="briefing">
     <section class="briefing" aria-labelledby="briefing-heading">
-      <h2 class="section-title" id="briefing-heading">Briefing</h2>
+      <h2 class="section-title" id="briefing-heading">External news briefing</h2>
       {% assign briefing_items = site.data.briefing.items | sort: "date" | reverse %}
       {% if briefing_items.size > 0 %}
-        <ul class="briefing-list">
+        <ul class="briefing-grid" role="list">
           {% for item in briefing_items limit:6 %}
             <li>
-              <p class="meta">{{ item.topic | escape }} <span aria-hidden="true">·</span> <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %d, %Y" }}</time></p>
-              <h3><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h3>
-              <p class="briefing-description">{{ item.summary | escape }}</p>
-              <p class="meta">Source: {{ item.source | escape }}</p>
+              <a class="briefing-card" href="{{ item.url | escape }}" aria-labelledby="briefing-story-{{ forloop.index }} briefing-source-{{ forloop.index }}">
+                <div class="briefing-card-meta">
+                  <span class="briefing-topic">{{ item.topic | escape }}</span>
+                  <time class="meta" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %d, %Y" }}</time>
+                </div>
+                <h3 id="briefing-story-{{ forloop.index }}">{{ item.title | escape }}</h3>
+                <p class="briefing-description">{{ item.summary | escape }}</p>
+                <div class="briefing-card-source">
+                  <p class="meta" id="briefing-source-{{ forloop.index }}">{{ item.source | escape }}</p>
+                  <span class="briefing-original">Read original</span>
+                </div>
+              </a>
             </li>
           {% endfor %}
         </ul>
