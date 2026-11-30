@@ -19,7 +19,10 @@ layout: default
   <div class="briefing-layout" id="briefing">
     <section class="briefing" aria-labelledby="briefing-heading">
       <h2 class="section-title" id="briefing-heading">External news briefing</h2>
-      {% assign briefing_items = site.data.briefing.items | sort: "date" | reverse %}
+      {% assign briefing_items = site.data.briefing_live.items %}
+      {% unless briefing_items.size > 0 %}
+        {% assign briefing_items = site.data.briefing.items | sort: "date" | reverse %}
+      {% endunless %}
       {% if briefing_items.size > 0 %}
         <ul class="briefing-grid" role="list">
           {% for item in briefing_items limit:6 %}
@@ -30,7 +33,9 @@ layout: default
                   <time class="meta" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %d, %Y" }}</time>
                 </div>
                 <h3 id="briefing-story-{{ forloop.index }}">{{ item.title | escape }}</h3>
-                <p class="briefing-description">{{ item.summary | escape }}</p>
+                {% if item.summary and item.summary != "" %}
+                  <p class="briefing-description">{{ item.summary | escape }}</p>
+                {% endif %}
                 <div class="briefing-card-source">
                   <p class="meta" id="briefing-source-{{ forloop.index }}">{{ item.source | escape }}</p>
                   <span class="briefing-original">Read original</span>
