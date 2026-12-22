@@ -26,7 +26,7 @@ Portfolio returns can be decomposed using a multifactor model:
 
 ![](https://rizky-pratama-2001.github.io/product-voice.github.io/assets/img/2026-12-22-the-next-phase-of-ai-driven-quantitative-trading-from-strategy-generat-03-567bf51ebf7f.png)
 
-Here, \(R_p\) denotes the portfolio return, \(R_f\) the risk-free return, \(\alpha\) risk-adjusted excess return, \(\beta_i\) factor sensitivity, \(F_i\) the factor return, and \(\varepsilon\) a random disturbance.
+`Here, \(R_p\) denotes the portfolio return, \(R_f\) the risk-free return, \(\alpha\) risk-adjusted excess return, \(\beta_i\) factor sensitivity, \(F_i\) the factor return, and \(\varepsilon\) a random disturbance.`
 
 If a strategy performs well during a rally in technology stocks, but its returns primarily reflect exposure to market, sector, or momentum factors, that performance does not necessarily demonstrate an independent ability to generate alpha.
 
