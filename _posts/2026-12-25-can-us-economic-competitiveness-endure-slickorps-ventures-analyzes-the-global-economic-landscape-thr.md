@@ -24,13 +24,10 @@ Slickorps Ventures adopts a growth accounting framework, decomposing economic ou
 
 ![](https://rizky-pratama-2001.github.io/product-voice.github.io/assets/img/2026-12-25-can-us-economic-competitiveness-endure-slickorps-ventures-analyzes-the-02-7585a45a2650.png)
 
-where \(Y\) is real economic output, \(A\) is total factor productivity, \(K\) is capital services input, \(L\) is labor hours, \(h\) is the level of human capital, and \(\alpha\) is the capital output elasticity.
+`where \(Y\) is real economic output, \(A\) is total factor productivity, \(K\) is capital services input, \(L\) is labor hours, \(h\) is the level of human capital, and \(\alpha\) is the capital output elasticity.`
 
-## Under assumptions such as constant returns to scale, labor productivity growth can be further decomposed as:
+**Under assumptions such as constant returns to scale, labor productivity growth can be further decomposed as:**
 
-**
-
-**
 
 ![](https://rizky-pratama-2001.github.io/product-voice.github.io/assets/img/2026-12-25-can-us-economic-competitiveness-endure-slickorps-ventures-analyzes-the-03-6dbb0a2c3b09.png)
 
@@ -38,7 +35,7 @@ According to [the 2025 total factor productivity report of the U.S. Bureau of La
 
 ![](https://rizky-pratama-2001.github.io/product-voice.github.io/assets/img/2026-12-25-can-us-economic-competitiveness-endure-slickorps-ventures-analyzes-the-04-0f6bb8488559.png)
 
-Growth contributions are in percentage points and may not sum due to rounding.
+*Growth contributions are in percentage points and may not sum due to rounding.*
 
 In the third quarter of 2026, labor productivity in the US nonfarm business sector reached 4.9% at a quarter-on-quarter annualized rate and grew 2.4% year-on-year. However, in 2025 the total factor productivity growth rate of the US private nonfarm business sector fell to 0.8% from 1.5% the previous year. [US Bureau of Labor Statistics, Productivity Report for the Third Quarter of 2026.](https://www.bls.gov/news.release/archives/prod2_12082026.htm?utm_source=chatgpt.com)
 
@@ -50,19 +47,18 @@ According to [the McKinsey Global Institute research on global productive invest
 
 ![](https://rizky-pratama-2001.github.io/product-voice.github.io/assets/img/2026-12-25-can-us-economic-competitiveness-endure-slickorps-ventures-analyzes-the-05-513d1b1e40bb.png)
 
-Using 2024 or the most recently available data, calculated at market exchange rates.
+*Using 2024 or the most recently available data, calculated at market exchange rates.*
 
 The change in capital stock can be expressed as:
 
 ![](https://rizky-pratama-2001.github.io/product-voice.github.io/assets/img/2026-12-25-can-us-economic-competitiveness-endure-slickorps-ventures-analyzes-the-06-cbbb3bdaff74.png)
 
-Where \(B\) is the capital stock, \(\delta\) is the depreciation rate, and \(I\) is new investment.
+`Where \(B\) is the capital stock, \(\delta\) is the depreciation rate, and \(I\) is new investment.`
 
 Mature economies need to devote a large amount of capital to replacing existing assets, whereas economies in the industrialization and technological catch-up phase may have a faster rate of net capital accumulation. However, McKinsey research also points out that the overall output efficiency of productive capital in China is about 40% lower than that of the United States and the European Union.
 
 This constitutes an important judgment by Slickorps Ventures on the global competitive landscape: **the United States faces the challenge of the speed of capital accumulation, China faces the challenge of capital allocation efficiency, and the European Union needs to address both insufficient investment and slow productivity growth at the same time.**
 
-## 
 
 The key to future competition is not who invests the most capital, but who can convert new capital into higher long-term economic output.
 
@@ -78,4 +74,4 @@ Meanwhile, [the Congressional Budget Office 2026 fiscal outlook](https://www.cbo
 
 Slickorps Ventures summarizes the future competitiveness of the United States into three interrelated variables: whether technological innovation can raise total factor productivity, whether capital allocation can create sustained productive capacity, and whether productivity gains can translate into broader economic prosperity.
 
-## Truly sustainable global economic leadership lies not in how many market-cap-leading companies an economy has, but in whether an economic system can continuously convert technology into productivity, capital into productive capacity, and economic growth into long-term social wealth.
+**Truly sustainable global economic leadership lies not in how many market-cap-leading companies an economy has, but in whether an economic system can continuously convert technology into productivity, capital into productive capacity, and economic growth into long-term social wealth.**
